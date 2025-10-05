@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATIVIDADE - REDE SOCIAL</title>
+
+    <link rel="stylesheet" href="./styles.css">
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="socket.io/socket.io.js"></script>
+
+</head>
+
+<body> 
+    
+    <div class="header_container">
+        <img src="./images/rede.png" />
+        <h1>ATIVIDADE - REDE SOCIAL</h1>
+    </div>
+
+    <div class="button_post_container">
+        <button name="btn_post" id="btn_post">POST</button>
+    </div>
+
+    <div class="posts_container" id="posts_container"></div>
+
+    <!-- ESTRUTURA HTML DO FORMULÁRIO MODAL: -->
+    <div id="myModal" class="modal">
+        
+        <div class="modal-content">
+
+            <span class="close">&times;</span>
+            
+            <div class="form_post_container">
+
+                <h4>FAÇA UM POST</h4>
+                  
+                <form name="frm_post" id="frm_post">
+
+                    <input type="text" name="txt_titulo" id="txt_titulo" placeholder="TITULO DO POST">
+                    <br />
+                    <input type="text" name="txt_post" id="txt_post"  placeholder="TEXTO DO POST">
+                    <br />
+                    <button type="submit" id="btn_postar">POSTAR</button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        const socket = io();
+
+        /***** ABERTURA/FECHAMENTO DO FORMUÁRIO MODAL *****/
+        let btn = document.getElementById('btn_post');
+        let modal = document.getElementById("myModal");
+        let span = document.getElementsByClassName("close")[0];
+        let form = document.getElementById("frm_post");
+        let postsContainer = document.getElementById("posts_container");
+
+        //ABRE O FORMULÁRIO MODAL:
+        btn.addEventListener('click', function (event) {
+            event.preventDefault();
+             modal.style.display = "block";
+        });
+
+        //FECHA O FORMULÁRIO MODAL:
+        span.addEventListener('click', function(event){
+            modal.style.display = "none";
+        });
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            let titulo = document.getElementById('txt_titulo').value;
+            let texto = document.getElementById('txt_post').value;
+
+            socket.emit('newPost', { titulo, texto });
+
+            document.getElementById('txt_titulo').value= "";
+            document.getElementById('txt_post').value= "";
+            modal.style.display = "none";
+        })
+
+        socket.on('previousPosts', function (posts) {
+            postsContainer.innerHTML = "";
+            posts.forEach(post => {
+                addPostToScreen(post);
+            });
+        });
+
+        socket.on('receivedPost', function (post) {
+            addPostToScreen(post);
+        })
+
+        function addPostToScreen(post) {
+            let div = document.createElement('div');
+            div.classList.add('post_container');
+            div.innerHTML = `
+            <div class="post_user_info">
+                <img src="./images/user.png" alt="Usuário">
+                <h3>${post.usuario || "Usuário Anônimo"}</h3>
+            </div>
+            <h4>${post.titulo}</h4>
+            <p>${post.texto}</p>
+            <span>${new Date(post.data_hora).toLocaleString('pt-BR')}</span>
+            `;
+        postsContainer.prepend(div);
+        }
+
+    </script>
+</body>
+</html>

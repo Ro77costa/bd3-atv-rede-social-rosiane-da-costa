@@ -1,0 +1,183 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background-color: #0d0d0d;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+.header_container{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    background-color: #111;
+    color: #00aaff;
+    padding: 25px 0px;
+    box-shadow: 0 2px 10px rgba(0, 170, 255, 0.3);
+}
+
+.header_container img{
+    width: 60px;
+    margin-right: 15px;
+}
+
+.header_container h1 {
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+}
+
+.button_post_container{
+    display: flex;
+    justify-content: flex-end;
+    padding: 15px;
+    background-color: #111;
+}
+
+.button_post_container button{
+    background-color: #00aaff;
+    color: #FFF;
+    border: none;
+    border-radius: 25px;
+    padding: 10px 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.button_post_container button:houver {
+    background-color: #0088cc;
+}
+
+.posts_container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px;
+}
+
+.post_container{
+    width: 60%;
+    background-color: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 15px rgba(0, 170, 255, 0.15);
+    transition: 0.3s;
+}
+
+.post_container:houver {
+    transform: scale(1.02);
+    box-shadow: 0 0 25px rgba(0, 170, 255, 0.3);
+}
+
+.post_user_info {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.post_user_info img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 2px solid #00aaff;
+    margin-right: 10px;
+}
+
+.post_user_info h3 {
+    font-size: 1.1rem;
+    color: #00aaff;
+}
+
+.post_container h4 {
+    color: #FFF;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.post_container p{
+    color: #ccc;
+    margin-bottom: 10px;
+    text-align: justify;
+}
+
+.post_container span{
+    display: block;
+    text-align: right;
+    font-size: 0.9rem;
+    color: #888;
+}
+
+/* CSS DO FORMULARIO MODAL DE CADASTRO DE POST: */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgb(13, 13, 13, 0.9);
+}
+
+.modal-content {
+  background-color: #1a1a1a;
+  color: #fff;
+  margin: 10% auto;
+  padding: 20px;
+  border: 1px solid #00aaff;
+  border-radius: 10px;
+  width: 50%;
+  box-shadow: 0 0 20px rgba(0, 170, 255, 0.3);
+}
+
+.close {
+  color: #ff4444;
+  font-size: 28px;
+  font-weight: bold;
+  float: right;
+  cursor: pointer;
+}
+
+.close:hover {
+    color: #ff7777;
+}
+
+.form_post_container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;    
+}
+
+.form_post_container input{
+    margin: 10px;
+    padding: 10px;
+    width: 80%;
+    border-radius: 8px;
+    border: 1px solid #00aaff;
+    background-color: #0d0d0d;
+    color: #fff;
+}
+
+.form_post_container button{
+    background-color: #00aaff;
+    border: none;
+    border-radius: 20px;
+    color: #FFF;
+    font-weight: bold;
+    padding: 10px 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.form_post_container button:houver {
+    background-color: #0088cc;
+}
+
